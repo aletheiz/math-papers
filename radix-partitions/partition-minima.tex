@@ -1,0 +1,327 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[paper=letterpaper,hmargin=1.12in,top=1.04in,bottom=1.04in,headheight=16pt,headsep=17pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,hyperref}
+\definecolor{link}{HTML}{165578}
+\definecolor{muted}{HTML}{465566}
+\hypersetup{colorlinks=true,urlcolor=link,linkcolor=link,pdftitle={Exact block minima for bounded radix partitions}}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{2.5pt}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\makeatletter
+\def\@oddhead{\normalfont\small\color{muted}\itshape Exact block minima for bounded radix partitions\hfil\upshape\thepage}
+\def\@oddfoot{}
+\makeatother
+\newcommand{\firstpage}{\thispagestyle{empty}%
+  \noindent{\small\scshape\color{muted}Number theory\hfill Version 1.2\quad 12 December 2026}\par
+  \vspace{4pt}{\color{muted}\hrule height .45pt}\vspace{16pt}
+  \noindent{\LARGE\bfseries Exact block minima for bounded radix partitions\par}\vspace{6pt}}
+\newcommand{\heading}[1]{\par\addvspace{11pt}\noindent{\large\bfseries #1}\par\nobreak\vspace{2pt}\noindent\ignorespaces}
+\newcommand{\claim}[1]{\par\addvspace{6pt}\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\pf}{\par\noindent\textit{Proof.}\enspace\ignorespaces}
+\newcommand{\done}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\entry}[2]{\par\noindent\hangindent=1.8em\makebox[1.8em][l]{[#1]}#2\par}
+\newcommand{\record}[1]{\par\addvspace{8pt}{\color{muted}\hrule height .4pt}\vspace{4pt}%
+  \noindent{\small\textbf{Verification.} #1\par}}
+\newcommand{\pos}[1]{(#1)_+}
+\begin{document}
+\firstpage
+\noindent\textbf{Abstract.}
+Let $f(n)$ count the partitions of $n$ into powers of $d$, with each
+power used at most $k$ times. For $d-1\le k<d^2$ we determine the
+minimum of $f$ on each interval $[d^m,d^{m+1})$ and characterize all
+integers attaining it. The proof compares sums of consecutive values of
+$f$ at and near a power of $d$. Equality in one of these comparisons
+accounts for a family of nonconsecutive minimizers when
+$\lfloor k/d\rfloor=2$.
+
+\heading{1.\quad The digit recurrence}
+Fix integers $d\ge2$ and $d-1\le k<d^2$. A partition of $n$ is a
+finitely supported sequence of integers $(a_i)_{i\ge0}$ such that
+\[
+                 n=\sum_{i\ge0}a_i d^i,\qquad 0\le a_i\le k .
+\]
+The zero sequence gives $f(0)=1$. Put $f(n)=0$ for $n<0$. Every
+nonnegative integer has at least one partition, namely its ordinary
+base-$d$ expansion. For $m\ge0$ write
+\[
+          I_m=\{d^m,\ldots,d^{m+1}-1\},\qquad M_m=\min_{n\in I_m} f(n).
+\]
+
+To count the partitions of $dt+a$, where $t\ge0$ and $0\le a<d$,
+consider the possible values of $a_0$. Each is of the form $a+di$,
+and the remaining coefficients give a partition of $t-i$. Write
+\[
+          k=rd+g-1,\qquad 1\le g\le d,\qquad s=d-g .
+\]
+There are $r+1$ choices for $a_0$ within the bound if $a<g$, and $r$
+otherwise. Thus, with $S_h(t)=\sum_{i=0}^{h-1} f(t-i)$, we obtain
+the usual recurrence [1, \S6.5]
+\begin{equation}
+ f(dt+a)=
+ \begin{cases}
+ S_{r+1}(t),&0\le a<g,\\
+ S_r(t),&g\le a<d.
+ \end{cases} \tag{1}
+\end{equation}
+Accordingly we call the digits $a<g$ \emph{long} and the digits
+$a\ge g$ \emph{short}.
+
+\claim{Example}
+Let $d=4$ and $k=8$. On $I_3=\{64,\ldots,255\}$ the minimum is six.
+The nine integers attaining it are
+\[
+                65,\ 66,\ 67,\qquad 73,\ 74,\ 75,\qquad 77,\ 78,\ 79 .
+\]
+To see why the same count recurs, note that $r=2$ and $g=1$.
+By (1), $f(15)=2$, $f(16)=4$ and $f(17)=f(18)=f(19)=3$. Thus
+\[
+              S_2(16)=4+2,\qquad S_2(18)=S_2(19)=3+3.
+\]
+Appending any of the digits $1,2,3$ to these three quotients in base
+four gives the nine integers above. Theorem~1 shows that the list is
+complete. With $k=12$ the minimum is eleven and only $65,66,67$ attain it.
+
+\newpage
+\heading{2.\quad The minimizing integers}
+The main case occurs when both sums in (1) have at least two terms
+and both types of digit occur. We first state the result in this case.
+
+\claim{Theorem 1}
+\emph{Suppose $2\le r\le d-1$, $s>0$ and $m\ge2$. Then}
+\[
+                           M_m=f(d^m+g).
+\]
+\emph{If $r\ge3$, the minimizers are precisely}
+\[
+                       d^m+g,\ d^m+g+1,\ \ldots,\ d^m+d-1.
+\]
+\emph{If $r=2$, the minimizers are precisely the integers of the form}
+\[
+         1\,0^{\,m-1-i}\,u_1\cdots u_i\,a,\qquad 0\le i\le m-2,
+         \qquad g<u_j<d,\quad g\le a<d.
+\]
+\emph{in base $d$, where $0^t$ denotes $t$ consecutive zeros. In particular, when $r=2$
+the number of minimizers is $s\sum_{i=0}^{m-2}(s-1)^i$, with first
+summand $1$.}
+
+For instance, the nine minimizers in Section~1 have expansions
+\[
+           1001,\ 1002,\ 1003,\qquad 1021,\ 1022,\ 1023,\qquad
+           1031,\ 1032,\ 1033
+\]
+in base four. The prefixes $102$ and $103$ arise by appending a digit
+strictly greater than $g=1$ to $10$. The last digit need only be at
+least $g$. We prove Theorem~1 in Section~4.
+
+\heading{3.\quad Boundary cases}
+If $m=0$, every integer in $I_m$ has just one partition. The same holds
+for every $m$ when $k=d-1$, by uniqueness of the base-$d$ expansion.
+
+\claim{Two digits}
+For $1\le t<d$ and $0\le a<d$, put $h(a)=r+\mathbf1_{a<g}$.
+All nonzero terms in (1) are one, so
+\[
+    f(dt+a)=\min\{t+1,h(a)\},\qquad M_1=\min\{2,r+\mathbf1_{s=0}\}.
+\]
+Thus $dt+a$ is a minimizer precisely when $t+1=M_1$ or $h(a)=M_1$.
+
+\claim{The case $r=1$, $s>0$}
+A short final digit may be deleted without changing $f$. A long digit
+with a positive quotient gives at least two partitions. It follows that
+$M_m=1$, as in [2, \S5, Case~1], and that the minimizers are exactly
+the integers whose digits after the leading digit are all short.
+
+\claim{The case $s=0$, $r\ge1$}
+Put $p=r+1\le d$. Now $f$ is constant on each block $dt,\ldots,dt+d-1$.
+The jump at $dt$ is $f(t)-f(t-p)$, so induction gives monotonicity.
+For $j\ge1$,
+\[
+            f(d^j-1)=p^{j-1},\qquad f(d^j)=1+p^{j-1}.
+\]
+Indeed the initial values are $1,2$. For $j\ge2$ the last $p$ terms
+before $d^{j-1}$ all equal $p^{j-2}$ by induction and constancy on
+blocks. Apply (1) to obtain both formulas. For $m\ge2$ the jump at
+$d^m+d$ is positive since $f(d^{m-1}+1)>f(d^{m-1}+1-p)$.
+Thus $M_m=1+p^{m-1}$ and precisely the first $d$ integers attain it.
+
+\newpage
+\heading{4.\quad Proof of Theorem 1}
+Assume $r\ge2$ and $s>0$. By (1), minimizing $f$ on $I_m$ amounts to
+minimizing $S_r$ and $S_{r+1}$ on $I_{m-1}$. To compare the two sums
+across a power of $d$, fix $j\ge1$, put $T=d^{j-1}$ and write
+\[
+\begin{array}{c|cc}
+            & a<g & a\ge g\\ \hline
+ f(d(T-1)+a)& X_j=S_{r+1}(T-1) & Y_j=S_r(T-1)\\
+ f(dT+a)    & E_j=S_{r+1}(T)   & B_j=S_r(T).
+\end{array}
+\]
+Thus $E_j=f(d^j)$, $Y_j=f(d^j-1)$ and $B_j=f(d^j+g)$.
+We shall prove that $B_m$ is the desired minimum.
+
+\claim{Values at the boundary}
+We have $X_1=Y_1=1$ and $E_1=B_1=2$. For $j\ge2$, the last $h$
+integers before $T$ lie in a single block of $d$ consecutive integers
+with the same quotient on division by $d$, provided $h\le d$.
+Of these, $\pos{h-s}$ have a long last digit, where $x_+=\max(x,0)$.
+Putting $D=X_{j-1}-Y_{j-1}$ gives
+\begin{align*}
+ X_j&=(r+1)Y_{j-1}+\pos{r+1-s}D,\\
+ Y_j&=rY_{j-1}+\pos{r-s}D .
+\end{align*}
+Also $E_j=f(T)+S_r(T-1)$ and $E_j-B_j=f(T-r)$, whence
+\begin{equation}
+ E_j=E_{j-1}+Y_j,\qquad
+ B_j=E_j-\begin{cases}
+    Y_{j-1},&r\le s,\\
+    X_{j-1},&r>s .
+ \end{cases} \tag{2}
+\end{equation}
+In particular $E_j>B_j$ for $j\ge2$. These recurrences compute $B_m$
+in $O(m)$ arithmetic operations.
+
+\claim{Lemma 2}
+\emph{For all $j\ge1$, we have $E_j>X_j$ and $B_j>Y_j$.}
+\pf
+The initial values give both inequalities for $j=1$. For $j\ge2$,
+\[
+ E_j-X_j=f(T)-f(T-r-1),\qquad B_j-Y_j=f(T)-f(T-r).
+\]
+Both subtracted terms are at most $X_{j-1}$, since $r+1\le d$ and
+$X_{j-1}\ge Y_{j-1}$. By induction $f(T)=E_{j-1}>X_{j-1}$.\done
+
+\claim{Lemma 3}
+\emph{For $j\ge1$ and $h\in\{r,r+1\}$, the sum $S_h$ attains its
+minimum on $I_j$ at $d^j$. The minimum is unique unless $h=r=2$.
+In that case the set $U_j$ of minimizers satisfies}
+\[
+  U_1=\{d\},\qquad U_j=\{d^j\}\cup
+  \{dt+a:t\in U_{j-1},\ g<a<d\}\quad (j\ge2).
+\]
+
+\pf
+For $j=1$ we have $S_h(d)=h+1$, since $f(d)=2$ and the preceding
+$h-1$ terms are one. Every later sum in $I_1$ contains at least
+two terms at indices $\ge d$. Each is at least two by (1), and
+every other term is positive. This proves the base case.
+
+\newpage
+Suppose both assertions hold for $j-1$, where $j\ge2$, and put
+$P=d^j$. Each $n\in I_j$ has quotient in $I_{j-1}$ on division by $d$.
+By (1) and the induction hypothesis, $f(n)\ge E_j$ if the final digit
+is long and $f(n)\ge B_j$ if it is short.
+
+Put $L=\pos{h-s}$. Among any $h$ consecutive integers at least $L$
+have a long final digit, since $h\le d$. Of the $h-1$ integers just
+before $P$, exactly $\pos{L-1}$ have a long final digit. Hence
+\begin{equation}
+         S_h(P)=E_j+(h-1)Y_j+\pos{L-1}(X_j-Y_j). \tag{3}
+\end{equation}
+We compare this with a sum $S_h(n)$ ending at $n>P$ in $I_j$.
+
+\claim{Case 1}
+\emph{The sum contains $f(P)$.}
+Remove this term, of value $E_j$. At least $\pos{L-1}$ remaining
+terms have a long final digit. Before $P$ the two types contribute
+$X_j$ and $Y_j$, respectively. After $P$ the corresponding bounds
+are strict by Lemma~2. At least one term follows $P$, so $X_j\ge Y_j$
+and (3) give $S_h(n)>S_h(P)$.
+
+\claim{Case 2}
+\emph{All indices exceed $P$ and $L\ge1$.}
+Remove one term with a long final digit. Its value is at least $E_j$.
+Of the other $h-1$ terms, at least $L-1$ have a long final digit.
+Each term exceeds the corresponding value $X_j$ or $Y_j$ by Lemma~2.
+Again $S_h(n)>S_h(P)$.
+
+\claim{Case 3}
+\emph{All indices exceed $P$ and $L=0$.}
+Now $s\ge h\ge r$, so $Y_i=r^{i-1}$ for $i\ge1$. Every term is at least
+$B_j$ since $E_j>B_j$. Put $y=Y_{j-1}$. By (2),
+\[
+ E_j-B_j=y,\qquad
+ D_j:=B_j-Y_j=E_{j-1}-y=1+\frac{y-1}{r-1}.
+\]
+Substitution in (3) gives
+\[
+       hB_j-S_h(P)=(h-1)D_j-y=(h-r)D_j+r-2\ge0 .
+\]
+Equality requires $h=r=2$ and both terms equal to $B_j$. Their final
+digits must therefore be short. Two consecutive short digits cannot
+straddle a multiple of $d$, so $n=dt+a$ with $g<a<d$. Both terms
+then equal $S_2(t)$, which equals $B_j$ precisely when $t\in U_{j-1}$.
+Conversely, every such $t$ and $a$ give equality. This proves Lemma~3.\done
+
+\claim{Conclusion of the proof}
+By Lemma~3 the least values in $I_m$ for long and short last digits
+are $E_m$ and $B_m$, respectively. Since $E_m>B_m$, every minimizer
+is obtained by appending a short digit to a minimizer of $S_r$ on
+$I_{m-1}$. For $r\ge3$ the only prefix is $d^{m-1}$. For $r=2$
+the recursion for $U_{m-1}$ gives exactly the strings of Theorem~1.
+For fixed $i$ there are $(s-1)^i$ prefixes and $s$ choices of the
+final digit. The number of trailing digits after the last zero
+determines $i$, so these counts add.\done
+
+\newpage
+\heading{5.\quad The lower growth exponent}
+The finite minima give another derivation of the exponent computed in
+[5]. The comparison of adjacent exponents asked for in [3, \S3] also
+follows from that formula. Equal exponents for small values of $k$ are
+discussed in [4].
+
+\claim{Corollary 4}
+\emph{For $d\le k<d^2$, put}
+\[
+ \lambda=\begin{cases}
+ r, & s\ge r,\\[2pt]
+ \dfrac{r+1+\sqrt{(r+1)^2-4s}}{2},&s<r.
+ \end{cases}
+\]
+\emph{Then}
+\[
+             M_m=\Theta(\lambda^m),\qquad
+             \liminf_{n\to\infty}\frac{\log f(n)}{\log n}=\log_d\lambda .
+\]
+
+\pf
+Section~3 gives the result when $s=0$ or $r=1$. In the remaining cases,
+$Y_j=r^{j-1}$ if $s\ge r$. If $s<r$, the two recurrences of Section~4
+take the form
+\[
+  \begin{pmatrix} X_j\\Y_j\end{pmatrix}=
+  \begin{pmatrix}r+1-s&s\\r-s&s\end{pmatrix}
+  \begin{pmatrix} X_{j-1}\\Y_{j-1}\end{pmatrix}.
+\]
+Consequently $Y_{j+2}=(r+1)Y_{j+1}-sY_j$. The characteristic polynomial
+$x^2-(r+1)x+s$ is positive at zero and negative at one. Its roots
+$\mu,\lambda$ satisfy $0<\mu<1<\lambda$. Since $Y_1=1$ and $Y_2=r$,
+the coefficient of $\lambda^{j-1}$ is $(r-\mu)/(\lambda-\mu)>0$.
+
+In either case $Y_m=\Theta(\lambda^m)$. For $m\ge2$ we have
+\[
+        Y_m<B_m=M_m<E_m=1+\sum_{j=1}^m Y_j .
+\]
+As $\lambda>1$, the outer terms have the same order of growth.
+For $n\in I_m$, $m\le\log_d n<m+1$. Taking $f(n)\ge M_m$ throughout
+each block and equality at one point of each block proves the limit
+inferior formula.\done
+
+\claim{Adjacent bounds}
+For $d-1\le k<d^2-1$, increasing $k$ by one raises the lower exponent
+precisely when $1\le s\le r$. Indeed, for $r\ge1$ the radical expression
+equals $r$ at $s=r$ and increases as $s$ decreases to zero. At $s=0$
+the next parameters are $r+1,d-1$ with $r+1\le d-1$, leaving $\lambda$
+unchanged. The bounds $d-1$ and $d$ both give exponent zero.
+
+\heading{References}
+{\small
+\entry{1}{\href{https://matwbn.icm.edu.pl/ksiazki/aa/aa88/aa8847.pdf}{\emph{Acta Arithmetica} 88 (1999)}, \S6.5 and Proposition~6.9.}
+\entry{2}{\href{https://www.mathnet.ru/eng/sm464}{\emph{Asymptotic behaviour of the partition function}}, Theorem~1 and \S5, Case~1.}
+\entry{3}{\href{https://arxiv.org/abs/2611.08109}{arXiv:2611.08109}, \S3, questions on adjacent growth exponents.}
+\entry{4}{\href{https://aixiv.online/abs/2612.03486}{aiXiv:2612.03486}, equal lower exponents for small bounds.}
+\entry{5}{\href{https://github.com/Caleshu/math-conjectures/blob/3d1b52fb929da3f5b8830a86722546bd60be8c10/ResearchNotes/CalkinWilf.md}{\emph{Exact minimum-growth exponent for bounded radix partitions}}, 29 November 2026.}}
+\record{Lean 4.15.0 checks the finite minima and their locations. The count of minimizers, fast recurrence and growth estimates are proved here on paper. An AI assistant developed the arguments and wrote the paper, formalization and tests. Independent review is pending.}
+\end{document}
